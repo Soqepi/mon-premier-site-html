@@ -1,4 +1,5 @@
 // Quiz sur le CSS — projet pédagogique.
+// 20 questions couvrant tous les aspects du CSS.
 
 "use strict";
 
@@ -76,12 +77,132 @@ const QUESTIONS = [
   {
     enonce: "Où devrait-on mettre le CSS ?",
     reponses: [
-      "Dans l'attribut <code>style=""</code> de chaque balise",
+      "Dans l'attribut <code>style=\"\"</code> de chaque balise",
       "Dans un fichier <code>.css</code> séparé (recommandé)",
       "N'importe où, c'est pareil"
     ],
     bonne: 1,
     explication: "Un fichier CSS séparé est plus propre, plus réutilisable, et plus facile à maintenir."
+  },
+  {
+    enonce: "Comment change-t-on la taille du texte en CSS ?",
+    reponses: [
+      '<code>text-size: 20px;</code>',
+      '<code>font-size: 20px;</code>',
+      '<code>size: 20px;</code>'
+    ],
+    bonne: 1,
+    explication: "La propriété est <code>font-size</code>. On peut utiliser px, rem, em, %, etc."
+  },
+  {
+    enonce: "À quoi sert la propriété <code>border-radius</code> ?",
+    reponses: [
+      "À créer une ombre",
+      "À arrondir les coins",
+      "À ajouter un contour"
+    ],
+    bonne: 1,
+    explication: "<code>border-radius: 8px;</code> arrondit les coins d'un élément."
+  },
+  {
+    enonce: "Qu'est-ce que le Box Model en CSS ?",
+    reponses: [
+      "Un style de boîte pour les modèles",
+      "Le système de couches : content, padding, border, margin",
+      "Un type de sélecteur"
+    ],
+    bonne: 1,
+    explication: "Le Box Model explique comment chaque élément est une boîte avec 4 couches emboîtées."
+  },
+  {
+    enonce: "Comment centrer un texte en CSS ?",
+    reponses: [
+      '<code>align-text: center;</code>',
+      '<code>text-align: center;</code>',
+      '<code>center-text: true;</code>'
+    ],
+    bonne: 1,
+    explication: "La propriété <code>text-align: center;</code> centre le texte horizontalement."
+  },
+  {
+    enonce: "À quoi sert <code>font-weight</code> ?",
+    reponses: [
+      "À changer la couleur",
+      "À contrôler l'épaisseur du texte (normal, bold, etc.)",
+      "À ajouter une ombre"
+    ],
+    bonne: 1,
+    explication: "<code>font-weight: bold;</code> rend le texte gras. On peut aussi utiliser des nombres (400, 700, 900, etc.)."
+  },
+  {
+    enonce: "Qu'est-ce que la propriété <code>gap</code> en Flexbox ?",
+    reponses: [
+      "L'espace entre les éléments du flex",
+      "La largeur minimale d'un élément",
+      "L'alignement vertical"
+    ],
+    bonne: 0,
+    explication: "<code>gap: 1rem;</code> ajoute de l'espace entre les enfants d'un conteneur flex."
+  },
+  {
+    enonce: "Comment change-t-on la direction des éléments en Flexbox ?",
+    reponses: [
+      '<code>flex-align: column;</code>',
+      '<code>flex-direction: column;</code>',
+      '<code>direction: column;</code>'
+    ],
+    bonne: 1,
+    explication: "<code>flex-direction: column;</code> empile les éléments verticalement. <code>row</code> les place horizontalement."
+  },
+  {
+    enonce: "À quoi sert <code>box-shadow</code> ?",
+    reponses: [
+      "À ajouter une bordure",
+      "À créer une ombre autour d'un élément",
+      "À changer la forme"
+    ],
+    bonne: 1,
+    explication: "<code>box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);</code> crée une ombre douce autour."
+  },
+  {
+    enonce: "Quelle propriété contrôle la transparence en CSS ?",
+    reponses: [
+      '<code>alpha</code>',
+      '<code>opacity</code>',
+      '<code>transparency</code>'
+    ],
+    bonne: 1,
+    explication: "<code>opacity: 0.5;</code> rend l'élément semi-transparent (0 = invisible, 1 = opaque)."
+  },
+  {
+    enonce: "Comment cibler une classe spécifique en CSS ?",
+    reponses: [
+      "avec <code>#maclasse { }</code>",
+      "avec <code>.maclasse { }</code>",
+      "avec <code>:maclasse { }</code>"
+    ],
+    bonne: 1,
+    explication: "Une classe se cible avec un point : <code>.maclasse { }</code>."
+  },
+  {
+    enonce: "À quoi sert <code>:hover</code> en CSS ?",
+    reponses: [
+      "À styliser quand on passe la souris dessus",
+      "À styliser lors du clic",
+      "À styliser au chargement"
+    ],
+    bonne: 0,
+    explication: "<code>button:hover { background: blue; }</code> change l'apparence lors du survol."
+  },
+  {
+    enonce: "Qu'est-ce que l'héritage en CSS ?",
+    reponses: [
+      "Copier le code d'un autre fichier",
+      "Les enfants héritent des propriétés du parent",
+      "Un type de sélecteur"
+    ],
+    bonne: 1,
+    explication: "Si tu mets <code>color: blue;</code> sur <code>body</code>, tous les enfants auront du texte bleu (sauf si surcharge)."
   }
 ];
 
