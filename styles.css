@@ -240,3 +240,160 @@ nav.main-nav a.active {
     font-size: 0.95rem;
   }
 }
+
+
+/* ===== PROGRESSION LINÉAIRE ===== */
+.progress-bar {
+  background: white;
+  padding: 1.5rem;
+  margin: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e1e4e8;
+  color: #57606a;
+  border: 2px solid #d0d7de;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+  z-index: 2;
+  position: relative;
+}
+
+.step-label {
+  font-size: 0.85rem;
+  color: #57606a;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* État actif */
+.step.active .step-number {
+  background: #7c5cd6;
+  color: white;
+  border-color: #7c5cd6;
+  box-shadow: 0 0 0 4px rgba(124, 92, 214, 0.1);
+  transform: scale(1.1);
+}
+
+.step.active .step-label {
+  color: #1d4e89;
+  font-weight: bold;
+}
+
+/* État complété */
+.step.completed .step-number {
+  background: #2da44e;
+  color: white;
+  border-color: #2da44e;
+}
+
+.step.completed .step-label {
+  color: #2da44e;
+}
+
+/* Connecteur entre les étapes */
+.step::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  width: 100%;
+  height: 2px;
+  background: #d0d7de;
+  transform: translateX(50%);
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.step:last-child::after {
+  display: none;
+}
+
+.step.completed::after,
+.step.active::after {
+  background: #7c5cd6;
+}
+
+/* README sans numéro */
+.step.readme .step-number {
+  width: auto;
+  height: auto;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #57606a;
+  margin-bottom: 0.3rem;
+}
+
+.step.readme.active .step-number {
+  color: #7c5cd6;
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .progress-steps {
+    gap: 0.5rem;
+  }
+
+  .step-number {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-label {
+    font-size: 0.75rem;
+  }
+
+  .step::after {
+    top: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .progress-bar {
+    padding: 1rem;
+  }
+
+  .step-number {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+
+  .step-label {
+    font-size: 0.7rem;
+  }
+
+  .step::after {
+    width: 80%;
+    top: 16px;
+  }
+}
