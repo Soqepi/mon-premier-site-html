@@ -1,0 +1,167 @@
+/* ===== PAGE ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  color: #26323f;
+  background: linear-gradient(180deg, #eaf4ff 0%, #fdf6ec 100%);
+}
+
+main, header, footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ===== EN-TÊTE ===== */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem 1.5rem;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin: 0 0 0.5rem;
+  color: #1d4e89;
+}
+
+.accroche { font-size: 1.15rem; }
+
+.astuce {
+  background: #fff8d6;
+  border-left: 5px solid #f2b705;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+/* ===== CARTES ===== */
+.carte {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(29, 78, 137, 0.12);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.carte h2 { color: #1d4e89; margin-top: 0; }
+
+.analogie {
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #0f7b6c;
+}
+
+/* ===== CODE ===== */
+.code {
+  background: #22313f;
+  color: #d7f5ff;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.95rem;
+}
+
+.code code { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+.legende li { margin: 0.3rem 0; }
+
+/* ===== TABLEAU ===== */
+.mini-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.mini-table th, .mini-table td {
+  border: 1px solid #cdd9e5;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.mini-table th { background: #eaf4ff; }
+
+/* ===== FICHES ===== */
+.fiche {
+  border: 2px dashed #9fc3e8;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1.25rem 0;
+}
+
+.fiche h3 { margin-top: 0; color: #0f7b6c; }
+
+.fiche details summary {
+  cursor: pointer;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+.resultat {
+  background: #f4fbf4;
+  border: 1px solid #a7d7a7;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.resultat h1 { font-size: 1.6rem; margin: 0.2rem 0; }
+.resultat h2 { font-size: 1.3rem; margin: 0.2rem 0; }
+.resultat h3 { font-size: 1.1rem; margin: 0.2rem 0; color: inherit; }
+
+.note { font-size: 0.9rem; color: #5a6b7b; }
+
+/* ===== QUIZ ===== */
+.question {
+  background: #f3f0ff;
+  border: 2px solid #b9a7f0;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.question p.enonce { font-weight: bold; margin-top: 0; }
+
+.question button {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.question button:hover { border-color: #7c5cd6; }
+
+.question button.bonne { background: #c9f2c9; border-color: #2e8b2e; }
+.question button.mauvaise { background: #f7c9c9; border-color: #c0392b; }
+
+.score {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #1d4e89;
+}
+
+.btn-rejouer {
+  display: block;
+  margin: 0.5rem auto;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 999px;
+  background: #7c5cd6;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* ===== PIED DE PAGE ===== */
+footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: #5a6b7b;
+}

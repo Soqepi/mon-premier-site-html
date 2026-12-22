@@ -1,0 +1,8 @@
+# Fichiers parasites de macOS à ne jamais versionner
+.DS_Store
+
+# Fichiers temporaires d'éditeurs
+*.swp
+*~
+.vscode/
+.idea/

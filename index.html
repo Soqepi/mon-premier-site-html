@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apprends le HTML — Les balises</title>
+  <meta name="description" content="Une page ludique pour apprendre les balises HTML, avec des exemples et un quiz.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="hero">
+    <h1>🏗️ Le HTML, c'est des balises&nbsp;!</h1>
+    <p class="accroche">
+      Le HTML est le squelette de toutes les pages web.
+      Et un squelette, ça se construit avec des <strong>balises</strong> :
+      des sortes de boîtes étiquetées que le navigateur sait lire.
+    </p>
+    <p class="astuce">
+      🎯 Objectif de cette page : à la fin, tu sauras reconnaître,
+      lire et écrire les balises HTML de base. Et il y a un quiz&nbsp;!
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1 : L'IDÉE ===== -->
+    <section class="carte" id="idee">
+      <h2>1. L'idée en 30 secondes 📦</h2>
+      <p>
+        Imagine que tu ranges ta chambre avec des boîtes transparentes.
+        Sur chaque boîte, tu colles une <strong>étiquette</strong> :
+        «&nbsp;livres&nbsp;», «&nbsp;fringues&nbsp;», «&nbsp;cables&nbsp;».
+        Le HTML fait exactement pareil&nbsp;: chaque morceau de contenu
+        (un texte, une image, une liste…) est rangé dans une boîte,
+        et la balise est l'étiquette qui dit au navigateur ce que la boîte contient.
+      </p>
+      <p class="analogie">
+        Une balise = une étiquette collée sur une boîte de contenu.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 2 : ANATOMIE ===== -->
+    <section class="carte" id="anatomie">
+      <h2>2. Anatomie d'une balise 🔬</h2>
+      <p>Presque toutes les balises fonctionnent en couple&nbsp;: une ouverture et une fermeture.</p>
+
+      <pre class="code"><code>&lt;p&gt;Bonjour, je suis un paragraphe.&lt;/p&gt;</code></pre>
+
+      <ul class="legende">
+        <li><code>&lt;p&gt;</code> → la <strong>balise d'ouverture</strong> (p = <em>paragraphe</em>)</li>
+        <li><code>Bonjour…</code> → le <strong>contenu</strong> de la boîte</li>
+        <li><code>&lt;/p&gt;</code> → la <strong>balise de fermeture</strong>, reconnaissable à son <code>/</code></li>
+      </ul>
+
+      <p>
+        Quelques balises sont <strong>orphelines</strong>&nbsp;: elles n'ont pas de contenu,
+        donc pas de fermeture. Elles se suffisent à elles-mêmes&nbsp;:
+      </p>
+      <pre class="code"><code>&lt;br&gt;   &lt;!-- saut de ligne --&gt;
+&lt;hr&gt;   &lt;!-- trait de séparation --&gt;
+&lt;img src="chat.jpg" alt="Un chat"&gt;   &lt;!-- une image --&gt;</code></pre>
+    </section>
+
+    <!-- ===== SECTION 3 : SQUELETTE ===== -->
+    <section class="carte" id="squelette">
+      <h2>3. Le squelette obligatoire 🦴</h2>
+      <p>Toute page HTML commence par ce moule. Copie-le tel quel&nbsp;:</p>
+      <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Le titre de l'onglet&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- Tout ce que voit le visiteur est ici --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <table class="mini-table">
+        <tr><th>Balise</th><th>Rôle</th></tr>
+        <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Prévient le navigateur : «&nbsp;c'est du HTML moderne&nbsp;».</td></tr>
+        <tr><td><code>&lt;html&gt;</code></td><td>La boîte géante qui contient toute la page.</td></tr>
+        <tr><td><code>&lt;head&gt;</code></td><td>Les infos <em>invisibles</em> : titre de l'onglet, encodage…</td></tr>
+        <tr><td><code>&lt;body&gt;</code></td><td>Les infos <em>visibles</em> : textes, images, liens…</td></tr>
+      </table>
+    </section>
+
+    <!-- ===== SECTION 4 : ATTRIBUTS ===== -->
+    <section class="carte" id="attributs">
+      <h2>4. Les attributs : les options de la boîte 🎛️</h2>
+      <p>
+        Une balise d'ouverture peut recevoir des <strong>attributs</strong>,
+        écrits sous la forme <code>nom="valeur"</code>. Ils donnent des précisions.
+      </p>
+      <pre class="code"><code>&lt;a href="https://fr.wikipedia.org"&gt;Wikipédia&lt;/a&gt;</code></pre>
+      <ul class="legende">
+        <li><code>a</code> = la balise <em>lien</em> (ancre)</li>
+        <li><code>href="…"</code> = l'attribut qui indique la destination du lien</li>
+        <li><code>Wikipédia</code> = le texte cliquable</li>
+      </ul>
+      <p class="astuce">🧠 Moyen mnémotechnique : la balise dit <em>quoi</em>, l'attribut dit <em>comment</em>.</p>
+    </section>
+
+    <!-- ===== SECTION 5 : GALERIE ===== -->
+    <section class="carte" id="galerie">
+      <h2>5. La galerie des balises à connaître 🖼️</h2>
+      <p>
+        Pour chaque balise : le code à gauche, et dessous le <strong>vrai résultat</strong>
+        affiché par le navigateur. Ouvre les volets pour comparer&nbsp;!
+      </p>
+
+      <article class="fiche">
+        <h3>Les titres&nbsp;: <code>&lt;h1&gt;</code> à <code>&lt;h6&gt;</code></h3>
+        <pre class="code"><code>&lt;h1&gt;Titre principal&lt;/h1&gt;
+&lt;h2&gt;Sous-titre&lt;/h2&gt;
+&lt;h3&gt;Encore un niveau en dessous&lt;/h3&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <h1>Titre principal</h1>
+            <h2>Sous-titre</h2>
+            <h3>Encore un niveau en dessous</h3>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Le paragraphe&nbsp;: <code>&lt;p&gt;</code></h3>
+        <pre class="code"><code>&lt;p&gt;Je suis un paragraphe. Je peux contenir
+plusieurs phrases, et le navigateur saute
+une ligne avant et après moi.&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>Je suis un paragraphe. Je peux contenir plusieurs phrases, et le navigateur saute une ligne avant et après moi.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>L'emphase&nbsp;: <code>&lt;strong&gt;</code> et <code>&lt;em&gt;</code></h3>
+        <pre class="code"><code>&lt;p&gt;Ce mot est &lt;strong&gt;important&lt;/strong&gt;
+et celui-là est &lt;em&gt;insisté&lt;/em&gt;.&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>Ce mot est <strong>important</strong> et celui-là est <em>insisté</em>.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Le lien&nbsp;: <code>&lt;a&gt;</code></h3>
+        <pre class="code"><code>&lt;a href="https://developer.mozilla.org/fr/"&gt;
+  La doc HTML (MDN)
+&lt;/a&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p><a href="https://developer.mozilla.org/fr/" target="_blank" rel="noopener">La doc HTML (MDN)</a> — ta meilleure amie pour la suite&nbsp;!</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>L'image&nbsp;: <code>&lt;img&gt;</code> (orpheline)</h3>
+        <pre class="code"><code>&lt;img src="https://placekitten.com/200/120"
+     alt="Un chaton mignon"&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <img src="https://placekitten.com/200/120" alt="Un chaton mignon" width="200" height="120">
+          </div>
+        </details>
+        <p class="note">L'attribut <code>alt</code> décrit l'image : indispensable pour les personnes malvoyantes.</p>
+      </article>
+
+      <article class="fiche">
+        <h3>Les listes&nbsp;: <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></h3>
+        <pre class="code"><code>&lt;ul&gt;
+  &lt;li&gt;une puce&lt;/li&gt;
+  &lt;li&gt;deux puces&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;premier&lt;/li&gt;
+  &lt;li&gt;deuxième&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <ul>
+              <li>une puce</li>
+              <li>deux puces</li>
+            </ul>
+            <ol>
+              <li>premier</li>
+              <li>deuxième</li>
+            </ol>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Les commentaires&nbsp;: <code>&lt;!-- … --&gt;</code></h3>
+        <pre class="code"><code>&lt;!-- Ce texte n'apparaît pas dans la page,
+     mais il est visible dans le code source. --&gt;</code></pre>
+        <details>
+          <summary>👀 Résultat&nbsp;: rien&nbsp;! C'est le principe 😄</summary>
+          <div class="resultat">(Page blanche… le commentaire est invisible pour le visiteur.)</div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Le saut de ligne&nbsp;: <code>&lt;br&gt;</code> (orpheline)</h3>
+        <pre class="code"><code>&lt;p&gt;Vers un&lt;br&gt;Vers deux&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>Vers un<br>Vers deux</p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 6 : IMBRIQUATION ===== -->
+    <section class="carte" id="imbriquation">
+      <h2>6. Des boîtes dans des boîtes 🪆</h2>
+      <p>Les balises s'imbriquent comme des poupées russes. Deux règles d'or&nbsp;:</p>
+      <ol>
+        <li>On ferme toujours les balises dans l'<strong>ordre inverse</strong> de leur ouverture.</li>
+        <li>Un contenu bien rangé = une page bien affichée.</li>
+      </ol>
+      <pre class="code"><code>&lt;p&gt;Mes sports préférés&nbsp;: &lt;strong&gt;&lt;em&gt;l'escalade&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+
+✅ correct&nbsp;: ouvert p → strong → em, fermé em → strong → p
+❌ incorrect&nbsp;: &lt;p&gt;&lt;strong&gt;&lt;em&gt;…&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;  (croisement interdit&nbsp;!)</code></pre>
+      <div class="resultat"><p>Mes sports préférés&nbsp;: <strong><em>l'escalade</em></strong></p></div>
+    </section>
+
+    <!-- ===== SECTION 7 : QUIZ ===== -->
+    <section class="carte" id="quiz">
+      <h2>7. À toi de jouer&nbsp;! 🎮</h2>
+      <p>Réponds aux questions, puis regarde ton score. Recommence autant de fois que tu veux.</p>
+      <div id="zone-quiz">
+        <!-- Les questions sont injectées par quiz.js -->
+        <noscript><p>Active JavaScript pour jouer au quiz.</p></noscript>
+      </div>
+      <p id="score-quiz" class="score" hidden></p>
+      <button id="btn-rejouer" class="btn-rejouer" type="button" hidden>🔁 Rejouer</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Fait avec ❤️ et plein de balises HTML — prochaine étape&nbsp;: les attributs et le CSS&nbsp;!</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
