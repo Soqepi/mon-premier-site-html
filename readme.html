@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>README — Comment ce projet a été créé</title>
+  <meta name="description" content="Explique l'architecture et le workflow de développement du projet pédagogique HTML.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .schema {
+      background: #f8f9fa;
+      border: 2px solid #d0d7de;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+
+    .schema-box {
+      display: inline-block;
+      background: #ffffff;
+      border: 2px solid #0969da;
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      margin: 0.5rem;
+      font-weight: bold;
+      min-width: 150px;
+    }
+
+    .schema-box.kiro {
+      border-color: #7c5cd6;
+      background: #f3f0ff;
+    }
+
+    .schema-box.git {
+      border-color: #f85149;
+      background: #fff5f5;
+    }
+
+    .schema-box.github {
+      border-color: #1f6feb;
+      background: #f0f6fc;
+    }
+
+    .schema-box.web {
+      border-color: #0f7b6c;
+      background: #f1fbf9;
+    }
+
+    .arrow {
+      font-size: 1.5rem;
+      color: #57606a;
+      margin: 0 0.5rem;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+
+    .flow-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .emoji-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .code-inline {
+      background: #22313f;
+      color: #d7f5ff;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+
+    table.etapes {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    table.etapes th,
+    table.etapes td {
+      border: 1px solid #d0d7de;
+      padding: 1rem;
+      text-align: left;
+    }
+
+    table.etapes th {
+      background: #f6f8fa;
+      font-weight: bold;
+    }
+
+    table.etapes tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    .etape-numero {
+      display: inline-block;
+      width: 2rem;
+      height: 2rem;
+      background: #7c5cd6;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 2rem;
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    .highlight-box {
+      background: #fff8d6;
+      border-left: 4px solid #f2b705;
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        flex-direction: column;
+      }
+
+      .arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    .outil-card {
+      background: white;
+      border: 2px solid #e1e4e8;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .outil-card h3 {
+      color: #0f7b6c;
+      margin-top: 0.5rem;
+    }
+
+    .outil-emoji {
+      font-size: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="hero">
+    <h1>📚 README — Le workflow de ce projet</h1>
+    <p class="accroche">
+      Salut Robin ! 👋 Cette page explique comment on a créé ce site pédagogique.
+      Tu verras l'architecture, les outils utilisés, et comment tout fonctionne ensemble.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1 : QU'EST-CE QUE C'EST ===== -->
+    <section class="carte" id="quest-ce">
+      <h2>1. Qu'est-ce que ce projet ? 🎯</h2>
+      <p>
+        Ce projet est un <strong>site web pédagogique</strong> qui enseigne le HTML à des élèves de seconde.
+      </p>
+      <p>
+        Il comporte :
+      </p>
+      <ul>
+        <li>Une page sur les <strong>balises HTML</strong> (structure, anatomie, squelette obligatoire)</li>
+        <li>Une page sur les <strong>attributs HTML</strong> (id, class, href, src, etc.)</li>
+        <li>Des <strong>exemples interactifs</strong> (volets « Résultat » cliquables)</li>
+        <li>Des <strong>quiz ludiques</strong> en JavaScript (questions mélangées, score final)</li>
+        <li>Une page <strong>README</strong> (celle-ci) pour expliquer le workflow</li>
+      </ul>
+      <p>Tout est hébergé gratuitement sur <strong>GitHub Pages</strong> et mis à jour en direct.</p>
+    </section>
+
+    <!-- ===== SECTION 2 : LES OUTILS ===== -->
+    <section class="carte" id="outils">
+      <h2>2. Les outils utilisés 🛠️</h2>
+      <p>Quatre outils principaux travaillent ensemble :</p>
+
+      <div class="info-grid">
+        <div class="outil-card">
+          <div class="outil-emoji">👻</div>
+          <h3>Kiro</h3>
+          <p>L'assistant IA qui traduit les idées en code et crée les fichiers.</p>
+        </div>
+
+        <div class="outil-card">
+          <div class="outil-emoji">📁</div>
+          <h3>Git (en local)</h3>
+          <p>Le système de versioning qui sauvegarde les changements localement.</p>
+        </div>
+
+        <div class="outil-card">
+          <div class="outil-emoji">🐙</div>
+          <h3>GitHub</h3>
+          <p>La plateforme cloud où le code est stocké et partagé.</p>
+        </div>
+
+        <div class="outil-card">
+          <div class="outil-emoji">🌍</div>
+          <h3>GitHub Pages</h3>
+          <p>L'hébergeur gratuit qui transforme le code en site web visible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 3 : L'ARCHITECTURE ===== -->
+    <section class="carte" id="architecture">
+      <h2>3. L'architecture du workflow 🏗️</h2>
+      <p>Voici comment tout s'imbrique :</p>
+
+      <div class="schema">
+        <h3>Workflow complet</h3>
+        <div class="flow-vertical">
+          <div class="schema-box kiro">
+            👻 <strong>Kiro</strong><br>
+            <small>Crée le code</small>
+          </div>
+          <div class="arrow">↓</div>
+          <div class="schema-box git">
+            📁 <strong>Git (local)</strong><br>
+            <small>Versionne les fichiers</small>
+          </div>
+          <div class="arrow">↓</div>
+          <div class="schema-box github">
+            🐙 <strong>GitHub</strong><br>
+            <small>Stocke le code</small>
+          </div>
+          <div class="arrow">↓</div>
+          <div class="schema-box web">
+            🌍 <strong>GitHub Pages</strong><br>
+            <small>Expose le site web</small>
+          </div>
+        </div>
+      </div>
+
+      <p class="highlight-box">
+        <strong>En résumé :</strong> Kiro crée le code → Git le versionne localement → GitHub le stocke → GitHub Pages le met en ligne.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 4 : STRUCTURE DES FICHIERS ===== -->
+    <section class="carte" id="structure">
+      <h2>4. Structure du projet 📂</h2>
+      <p>Voici l'arborescence des fichiers :</p>
+
+      <pre class="code"><code>Mon Premier Site Web/
+├── index.html              ← Page 1 : Les balises
+├── attributs.html          ← Page 2 : Les attributs
+├── readme.html             ← Page 3 : Ce fichier (explications)
+├── styles.css              ← Styles partagés par toutes les pages
+├── quiz.js                 ← Quiz interactif pour les balises
+├── quiz-attributs.js       ← Quiz interactif pour les attributs
+└── .gitignore              ← Fichiers à ne pas versionner</code></pre>
+
+      <table class="etapes">
+        <tr>
+          <th>Fichier</th>
+          <th>Type</th>
+          <th>Rôle</th>
+        </tr>
+        <tr>
+          <td><code>*.html</code></td>
+          <td>Contenu</td>
+          <td>Les pages web visibles par l'utilisateur</td>
+        </tr>
+        <tr>
+          <td><code>styles.css</code></td>
+          <td>Style</td>
+          <td>Les couleurs, polices, mises en page (partagé par tous les .html)</td>
+        </tr>
+        <tr>
+          <td><code>*.js</code></td>
+          <td>Interactivité</td>
+          <td>Les quiz et les volets cliquables</td>
+        </tr>
+        <tr>
+          <td><code>.gitignore</code></td>
+          <td>Config</td>
+          <td>Liste des fichiers à ne pas versionner (.DS_Store, etc.)</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ===== SECTION 5 : LES ÉTAPES DE CRÉATION ===== -->
+    <section class="carte" id="etapes">
+      <h2>5. Comment on a créé le projet — Étape par étape 📋</h2>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">1</span> Installation de Git</h3>
+        <p>
+          <strong>Outil :</strong> Xcode Command Line Tools (Apple)
+        </p>
+        <p>
+          Git est installé sur l'ordinateur local. C'est lui qui va tracker tous les changements.
+        </p>
+        <pre class="code"><code>git --version
+# → git version 2.50.1</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">2</span> Création du dépôt local</h3>
+        <p>
+          <strong>Outil :</strong> Git
+        </p>
+        <p>
+          On initialise un dépôt Git dans le dossier « Mon Premier Site Web ».
+          À partir de là, Git tracked tous les fichiers.
+        </p>
+        <pre class="code"><code>git init -b main
+# Crée un dossier caché .git/
+# -b main → la branche par défaut s'appelle main</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">3</span> Création du code avec Kiro</h3>
+        <p>
+          <strong>Outil :</strong> Kiro (l'assistant IA)
+        </p>
+        <p>
+          Kiro crée tous les fichiers :
+        </p>
+        <ul>
+          <li><code>index.html</code> — page pédagogique sur les balises</li>
+          <li><code>styles.css</code> — mise en page et couleurs</li>
+          <li><code>quiz.js</code> — quiz interactif</li>
+          <li>Et plus tard : <code>attributs.html</code>, <code>quiz-attributs.js</code>, <code>readme.html</code></li>
+        </ul>
+        <p>Kiro comprend ce qu'on veut et l'implémente directement.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">4</span> Configuration de Git</h3>
+        <p>
+          <strong>Outil :</strong> Git
+        </p>
+        <p>
+          On configure Git avec l'identité de l'auteur.
+          À chaque commit, Git va dire « c'est Auriel qui a fait ce changement ».
+        </p>
+        <pre class="code"><code>git config --global user.name "Auriel"
+git config --global user.email "auriel.porte077@gmail.com"</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">5</span> Premier commit local</h3>
+        <p>
+          <strong>Outil :</strong> Git
+        </p>
+        <p>
+          On « sauvegarde » tous les fichiers créés par Kiro dans Git.
+          Un commit = une sauvegarde avec un message décrivant ce qu'on a fait.
+        </p>
+        <pre class="code"><code>git add .
+git commit -m "Initial commit: page pédagogique sur les balises HTML, avec quiz interactif"</code></pre>
+        <p>Résultat : Git crée une snapshot locale de ton projet.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">6</span> Installation de GitHub CLI</h3>
+        <p>
+          <strong>Outil :</strong> Homebrew + GitHub CLI
+        </p>
+        <p>
+          On installe GitHub CLI, qui permet de communiquer entre Git et GitHub depuis le Terminal.
+        </p>
+        <pre class="code"><code>brew install gh
+gh auth login
+# → connexion à GitHub via un navigateur</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">7</span> Création du dépôt sur GitHub</h3>
+        <p>
+          <strong>Outil :</strong> GitHub CLI
+        </p>
+        <p>
+          GitHub CLI crée un dépôt distant sur GitHub.com et pousse le code local dessus.
+        </p>
+        <pre class="code"><code>gh repo create mon-premier-site-html --public --source=. --remote=origin --push</code></pre>
+        <p>
+          Résultat : ton projet est maintenant sur <strong>github.com/Soqepi/mon-premier-site-html</strong>
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">8</span> Activation de GitHub Pages</h3>
+        <p>
+          <strong>Outil :</strong> GitHub (interface web)
+        </p>
+        <p>
+          Dans les paramètres du dépôt, on active GitHub Pages.
+          C'est un service gratuit qui transforme les fichiers HTML en site web visible.
+        </p>
+        <p>
+          Résultat : ton site est en ligne à <strong>soqepi.github.io/mon-premier-site-html/</strong>
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><span class="etape-numero">9</span> Développement itératif</h3>
+        <p>
+          <strong>Outil :</strong> Kiro + Git + GitHub
+        </p>
+        <p>
+          À chaque itération (page 2 sur les attributs, puis page 3 README, etc.) :
+        </p>
+        <ol>
+          <li>Kiro crée le nouveau code</li>
+          <li>On commit avec Git : <span class="code-inline">git add . && git commit -m "message"</span></li>
+          <li>On pousse vers GitHub : <span class="code-inline">git push</span></li>
+          <li>GitHub Pages recharge automatiquement le site en ligne</li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 6 : LE CYCLE DE DÉVELOPPEMENT ===== -->
+    <section class="carte" id="cycle">
+      <h2>6. Le cycle de développement (à chaque itération) 🔄</h2>
+
+      <div class="schema">
+        <h3>Workflow d'une itération</h3>
+        <div class="flow">
+          <div class="schema-box kiro">
+            👻 Kiro<br>crée le code
+          </div>
+          <div class="arrow">→</div>
+          <div class="schema-box git">
+            📁 git add .<br>git commit
+          </div>
+          <div class="arrow">→</div>
+          <div class="schema-box github">
+            🐙 git push<br>→ GitHub
+          </div>
+          <div class="arrow">→</div>
+          <div class="schema-box web">
+            🌍 Pages<br>recharge
+          </div>
+        </div>
+      </div>
+
+      <p>
+        <strong>Exemple :</strong> Pour créer la page sur les attributs, on a fait :
+      </p>
+      <pre class="code"><code>1. Kiro crée attributs.html et quiz-attributs.js
+2. git add .
+3. git commit -m "Ajout de la page pédagogique sur les attributs HTML"
+4. git push
+5. GitHub Pages voit le changement et remet à jour le site en direct</code></pre>
+
+      <p class="highlight-box">
+        <strong>Avantage :</strong> Le site sur Internet se met à jour automatiquement après chaque commit pushé.
+        Aucune action manuelle, c'est du déploiement continu ! 🚀
+      </p>
+    </section>
+
+    <!-- ===== SECTION 7 : LIEN AVEC KIRO ===== -->
+    <section class="carte" id="kiro">
+      <h2>7. Comment Kiro s'intègre au workflow 👻</h2>
+
+      <p>
+        Kiro est l'assistant qui traduit tes idées en code. Voici comment ça marche :
+      </p>
+
+      <table class="etapes">
+        <tr>
+          <th>Étape</th>
+          <th>Tu dis</th>
+          <th>Kiro fait</th>
+          <th>Résultat</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>« Crée une page pédagogique sur les balises HTML »</td>
+          <td>Crée <code>index.html</code>, <code>styles.css</code>, <code>quiz.js</code></td>
+          <td>Les fichiers existent sur ton disque</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>« Ajoute une page sur les attributs »</td>
+          <td>Crée <code>attributs.html</code> et <code>quiz-attributs.js</code></td>
+          <td>Les nouveaux fichiers existent</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>« git commit et push »</td>
+          <td>Exécute les commandes Git</td>
+          <td>Le code est versionnée et en ligne</td>
+        </tr>
+      </table>
+
+      <p class="highlight-box">
+        <strong>🎯 L'avantage de Kiro :</strong> Tu ne dois pas écrire le code toi-même.
+        Tu décris ce que tu veux, Kiro l'implémente, puis tu valides et tu pousse.
+        C'est comme avoir un développeur très rapide à disposition.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 8 : RÉCAPITULATIF POUR ROBIN ===== -->
+    <section class="carte" id="recap">
+      <h2>8. Récapitulatif pour Robin 🎓</h2>
+
+      <p>
+        <strong>En une phrase :</strong> Auriel a utilisé Kiro pour créer un site pédagogique sur le HTML.
+        Le code est versionnée avec Git et hébergé gratuitement sur GitHub Pages.
+      </p>
+
+      <p><strong>Les acteurs :</strong></p>
+      <ul>
+        <li>
+          <strong>👻 Kiro (IA)</strong> : crée le code en répondant aux demandes
+        </li>
+        <li>
+          <strong>📁 Git (local)</strong> : sauvegarde et versionne les changements sur l'ordi
+        </li>
+        <li>
+          <strong>🐙 GitHub (cloud)</strong> : stocke le code à distance
+        </li>
+        <li>
+          <strong>🌍 GitHub Pages</strong> : transforme le code en site web visible
+        </li>
+      </ul>
+
+      <p><strong>Le workflow :</strong></p>
+      <ol>
+        <li>Auriel dit à Kiro ce qu'il veut (« crée une page sur les balises »)</li>
+        <li>Kiro crée les fichiers HTML, CSS, JavaScript</li>
+        <li>Auriel commit et pousse avec Git/GitHub</li>
+        <li>GitHub Pages actualise le site en direct</li>
+      </ol>
+
+      <p class="highlight-box">
+        <strong>Résultat :</strong> Un site web pédagogique, professionnel, versionnée et en ligne.
+        Les élèves de seconde peuvent l'ouvrir et apprendre le HTML interactivement.
+        Et toi, tu peux voir comment ça a été créé ! 🎉
+      </p>
+    </section>
+
+    <!-- ===== LIEN VERS LES AUTRES PAGES ===== -->
+    <section class="carte" id="liens">
+      <h2>Lien vers les pages pédagogiques 🔗</h2>
+      <p>Veux-tu voir le contenu pédagogique ? C'est par ici :</p>
+      <ul>
+        <li><a href="index.html">📖 Apprendre les balises HTML</a></li>
+        <li><a href="attributs.html">🎛️ Apprendre les attributs HTML</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Fait avec ❤️ — README créé pour expliquer le workflow de développement</p>
+    <p><a href="index.html" style="color: #7c5cd6; text-decoration: none;">📖 Retour aux pages pédagogiques</a></p>
+  </footer>
+
+</body>
+</html>
