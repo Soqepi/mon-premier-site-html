@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les balises avancées HTML — Apprends le web</title>
+  <meta name="description" content="Découvre les balises HTML avancées : sémantique, médias, formulaires, et bien plus.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .semantic-diagram {
+      background: #f8f9fa;
+      border: 2px solid #d0d7de;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+
+    .semantic-box {
+      display: inline-block;
+      background: white;
+      border: 2px solid #0969da;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.5rem;
+      font-weight: bold;
+      min-width: 120px;
+    }
+
+    .video-demo {
+      background: #000;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    .video-placeholder {
+      background: #333;
+      padding: 3rem;
+      border-radius: 8px;
+      text-align: center;
+      color: #888;
+    }
+
+    .form-demo {
+      background: #f6f8fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    .form-demo input,
+    .form-demo textarea,
+    .form-demo select {
+      display: block;
+      width: 100%;
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-demo label {
+      display: block;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+
+    .details-demo {
+      background: #fff8d6;
+      border-left: 4px solid #f2b705;
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #0969da;
+      user-select: none;
+    }
+
+    summary:hover {
+      text-decoration: underline;
+    }
+
+    .table-demo {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    .table-demo th,
+    .table-demo td {
+      border: 1px solid #d0d7de;
+      padding: 0.75rem;
+      text-align: left;
+    }
+
+    .table-demo th {
+      background: #f6f8fa;
+      font-weight: bold;
+    }
+
+    .table-demo tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    .nav-demo {
+      background: #f0f6fc;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    .nav-demo a {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      margin: 0.25rem;
+      background: #0969da;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .nav-demo a:hover {
+      background: #0860ca;
+    }
+
+    .progress-demo {
+      margin: 1rem 0;
+    }
+
+    progress {
+      width: 100%;
+      height: 2rem;
+      border-radius: 4px;
+      margin: 0.5rem 0;
+    }
+
+    .meter-demo {
+      margin: 1rem 0;
+    }
+
+    meter {
+      width: 100%;
+      height: 1.5rem;
+      margin: 0.5rem 0;
+    }
+
+    .data-demo {
+      background: #f1fbf9;
+      border-left: 4px solid #0f7b6c;
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+
+    .keyboard-demo {
+      background: #22313f;
+      color: #d7f5ff;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-family: monospace;
+      display: inline-block;
+    }
+
+    .output-demo {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    .mark-demo {
+      background: yellow;
+      padding: 0.1rem 0.3rem;
+    }
+
+    .small-demo {
+      font-size: 0.8rem;
+      color: #57606a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="hero">
+    <h1>🚀 Les balises HTML avancées</h1>
+    <p class="accroche">
+      Tu maîtrises les balises de base. Maintenant, découvre les balises plus puissantes et spécialisées
+      qui vont rendre ton site plus riche, plus accessible, et plus professionnel.
+    </p>
+    <p class="astuce">
+      🎯 À la fin, tu connaîtras les balises pour les vidéos, les formulaires, la sémantique,
+      et bien d'autres trucs utiles.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1 : BALISES SÉMANTIQUES ===== -->
+    <section class="carte" id="semantique">
+      <h2>1. Les balises sémantiques — Dire au navigateur ce que c'est 📖</h2>
+      <p>
+        Les balises sémantiques ne changent pas l'apparence (c'est le CSS qui fait ça),
+        mais elles donnent du sens au contenu. Elles aident les moteurs de recherche, les lecteurs d'écran, et les développeurs.
+      </p>
+
+      <div class="semantic-diagram">
+        <h3>Structure sémantique typique d'une page</h3>
+        <div>
+          <div class="semantic-box" style="border-color: #0969da; background: #f0f6fc;">
+            &lt;header&gt;<br>
+            En-tête
+          </div>
+        </div>
+        <div>
+          <div class="semantic-box" style="border-color: #0f7b6c; background: #f1fbf9;">
+            &lt;nav&gt; Menus
+          </div>
+        </div>
+        <div>
+          <div class="semantic-box" style="border-color: #7c5cd6; background: #f3f0ff;">
+            &lt;main&gt; Contenu
+          </div>
+          <div style="margin: 0.5rem 0;">
+            <div class="semantic-box" style="border-color: #f85149; background: #fff5f5;">
+              &lt;article&gt;
+            </div>
+            <div class="semantic-box" style="border-color: #f85149; background: #fff5f5;">
+              &lt;section&gt;
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="semantic-box" style="border-color: #2da44e; background: #f0f9f6;">
+            &lt;aside&gt; Barre latérale
+          </div>
+        </div>
+        <div>
+          <div class="semantic-box" style="border-color: #57606a; background: #f6f8fa;">
+            &lt;footer&gt; Pied de page
+          </div>
+        </div>
+      </div>
+
+      <article class="fiche">
+        <h3><code>&lt;header&gt;</code> — En-tête de la page ou d'une section</h3>
+        <pre class="code"><code>&lt;header&gt;
+  &lt;h1&gt;Mon site&lt;/h1&gt;
+  &lt;p&gt;Bienvenue&lt;/p&gt;
+&lt;/header&gt;</code></pre>
+        <p class="note">Contient généralement le titre et les infos d'introduction.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;nav&gt;</code> — Navigation principale</h3>
+        <pre class="code"><code>&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/about"&gt;À propos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat nav-demo">
+            <strong>Navigation :</strong>
+            <a href="#">Accueil</a>
+            <a href="#">À propos</a>
+            <a href="#">Contact</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;main&gt;</code> — Contenu principal unique</h3>
+        <pre class="code"><code>&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Titre d'un article&lt;/h2&gt;
+    &lt;p&gt;Contenu...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+        <p class="note">Il ne doit y avoir qu'un seul <code>&lt;main&gt;</code> par page.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;article&gt;</code> — Contenu indépendant</h3>
+        <pre class="code"><code>&lt;article&gt;
+  &lt;h2&gt;Un article de blog&lt;/h2&gt;
+  &lt;p&gt;Cet article peut être publié ailleurs...&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+        <p class="note">Peut être un article de blog, un commentaire, une carte produit, etc.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;section&gt;</code> — Regroupement thématique</h3>
+        <pre class="code"><code>&lt;section&gt;
+  &lt;h2&gt;Nos services&lt;/h2&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        <p class="note">Groupe des contenus qui vont ensemble.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;aside&gt;</code> — Barre latérale ou contenu connexe</h3>
+        <pre class="code"><code>&lt;aside&gt;
+  &lt;h3&gt;Articles populaires&lt;/h3&gt;
+  &lt;ul&gt;...&lt;/ul&gt;
+&lt;/aside&gt;</code></pre>
+        <p class="note">Contient des infos secondaires (publicités, liens connexes, etc.).</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;footer&gt;</code> — Pied de page</h3>
+        <pre class="code"><code>&lt;footer&gt;
+  &lt;p&gt;© 2025 Mon site&lt;/p&gt;
+  &lt;a href="/mentions"&gt;Mentions légales&lt;/a&gt;
+&lt;/footer&gt;</code></pre>
+        <p class="note">Peut contenir des droits d'auteur, des liens, des infos de contact.</p>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 2 : MÉDIAS AVANCÉS ===== -->
+    <section class="carte" id="medias">
+      <h2>2. Les balises pour les médias 📹🎵</h2>
+
+      <article class="fiche">
+        <h3><code>&lt;video&gt;</code> — Intégrer une vidéo</h3>
+        <pre class="code"><code>&lt;video width="400" height="300" controls&gt;
+  &lt;source src="ma-video.mp4" type="video/mp4"&gt;
+  Ton navigateur ne supporte pas les vidéos.
+&lt;/video&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat video-demo">
+            <div class="video-placeholder">
+              🎬 Vidéo (lecteur vidéo affiché ici)<br>
+              <small>Avec boutons play, volume, etc.</small>
+            </div>
+          </div>
+        </details>
+        <p class="note">
+          <code>controls</code> → affiche les boutons play/pause/volume
+          <br><code>autoplay</code> → lance automatiquement (attention, peut gêner)
+          <br><code>loop</code> → rejoue en boucle
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;audio&gt;</code> — Intégrer de l'audio</h3>
+        <pre class="code"><code>&lt;audio controls&gt;
+  &lt;source src="ma-chanson.mp3" type="audio/mpeg"&gt;
+  Ton navigateur ne supporte pas l'audio.
+&lt;/audio&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <div style="background: #f0f6fc; padding: 1rem; border-radius: 8px; text-align: center;">
+              🎵 Lecteur audio avec barre de progression
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;picture&gt;</code> — Images responsives</h3>
+        <pre class="code"><code>&lt;picture&gt;
+  &lt;source media="(max-width: 600px)" srcset="petit.jpg"&gt;
+  &lt;source media="(min-width: 601px)" srcset="grand.jpg"&gt;
+  &lt;img src="defaut.jpg" alt="Une image"&gt;
+&lt;/picture&gt;</code></pre>
+        <p class="note">Permet d'afficher une image différente selon la taille de l'écran.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;figure&gt;</code> et <code>&lt;figcaption&gt;</code> — Image avec légende</h3>
+        <pre class="code"><code>&lt;figure&gt;
+  &lt;img src="chat.jpg" alt="Un chat"&gt;
+  &lt;figcaption&gt;Fig 1 : Un chat qui dort&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat" style="text-align: center;">
+            <img src="https://placekitten.com/200/150" alt="Un chat" style="border-radius: 8px;">
+            <p style="font-size: 0.9rem; color: #57606a; margin-top: 0.5rem;">
+              <em>Fig 1 : Un chat qui dort</em>
+            </p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 3 : FORMULAIRES AVANCÉS ===== -->
+    <section class="carte" id="formulaires">
+      <h2>3. Les formulaires avancés 📝</h2>
+
+      <article class="fiche">
+        <h3><code>&lt;input&gt;</code> — Types spécialisés</h3>
+        <p>Il existe plein de types d'input, chacun avec sa validation propre :</p>
+
+        <div class="form-demo">
+          <label>Email</label>
+          <input type="email" placeholder="ton@email.com">
+
+          <label>Numéro de téléphone</label>
+          <input type="tel" placeholder="06 12 34 56 78">
+
+          <label>URL</label>
+          <input type="url" placeholder="https://exemple.com">
+
+          <label>Nombre</label>
+          <input type="number" min="1" max="100" placeholder="Entre 1 et 100">
+
+          <label>Couleur</label>
+          <input type="color">
+
+          <label>Date</label>
+          <input type="date">
+
+          <label>Heure</label>
+          <input type="time">
+        </div>
+
+        <p class="note">
+          <strong>Avantage :</strong> le navigateur valide automatiquement et affiche les claviers appropriés sur mobile.
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;textarea&gt;</code> — Texte multi-ligne</h3>
+        <pre class="code"><code>&lt;textarea rows="4" cols="50" placeholder="Écris ton message..."&gt;&lt;/textarea&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <textarea rows="4" placeholder="Écris ton message..." style="width: 100%;"></textarea>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;select&gt;</code> — Liste déroulante</h3>
+        <pre class="code"><code>&lt;select&gt;
+  &lt;option&gt;Choisis une option&lt;/option&gt;
+  &lt;option&gt;Option 1&lt;/option&gt;
+  &lt;option&gt;Option 2&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <select style="padding: 0.5rem; border: 1px solid #d0d7de; border-radius: 6px;">
+              <option>Choisis une option</option>
+              <option>Option 1</option>
+              <option>Option 2</option>
+            </select>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;fieldset&gt;</code> — Regrouper des champs</h3>
+        <pre class="code"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Mes infos&lt;/legend&gt;
+  &lt;label&gt;Nom&lt;/label&gt;
+  &lt;input type="text"&gt;
+  &lt;label&gt;Email&lt;/label&gt;
+  &lt;input type="email"&gt;
+&lt;/fieldset&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <fieldset style="border: 1px solid #d0d7de; padding: 1rem; border-radius: 6px;">
+              <legend style="font-weight: bold;">Mes infos</legend>
+              <label style="display: block; margin-top: 0.5rem;">Nom</label>
+              <input type="text" style="width: 100%; padding: 0.5rem; border: 1px solid #d0d7de; border-radius: 4px;">
+              <label style="display: block; margin-top: 0.5rem;">Email</label>
+              <input type="email" style="width: 100%; padding: 0.5rem; border: 1px solid #d0d7de; border-radius: 4px;">
+            </fieldset>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 4 : ÉLÉMENTS INTERACTIFS ===== -->
+    <section class="carte" id="interactifs">
+      <h2>4. Les éléments interactifs 🎮</h2>
+
+      <article class="fiche">
+        <h3><code>&lt;details&gt;</code> et <code>&lt;summary&gt;</code> — Volets déroulants</h3>
+        <pre class="code"><code>&lt;details&gt;
+  &lt;summary&gt;Clique pour voir plus&lt;/summary&gt;
+  &lt;p&gt;Contenu caché qui s'affiche au clic&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+        <details>
+          <summary>Clique pour voir plus</summary>
+          <p>Contenu caché qui s'affiche au clic. C'est HTML pur, sans JavaScript !</p>
+        </details>
+        <p class="note">Les navigateurs gèrent l'ouverture/fermeture automatiquement.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;progress&gt;</code> — Barre de progression</h3>
+        <pre class="code"><code>&lt;progress value="70" max="100"&gt;&lt;/progress&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat progress-demo">
+            <progress value="70" max="100"></progress>
+            <p style="font-size: 0.9rem; color: #57606a;">70%</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;meter&gt;</code> — Jauge (température, intensité, etc.)</h3>
+        <pre class="code"><code>&lt;meter value="6" min="0" max="10"&gt;&lt;/meter&gt; Bon</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat meter-demo">
+            <meter value="6" min="0" max="10"></meter> 6/10 (Bon)
+          </div>
+        </details>
+        <p class="note">Idéal pour afficher des niveaux : température, qualité, etc.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;dialog&gt;</code> — Boîte de dialogue</h3>
+        <pre class="code"><code>&lt;dialog id="ma-dialog"&gt;
+  &lt;h2&gt;Confirmation&lt;/h2&gt;
+  &lt;p&gt;Es-tu sûr ?&lt;/p&gt;
+  &lt;button onclick="document.getElementById('ma-dialog').close()"&gt;Fermer&lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+        <p class="note">Peut être ouverte avec JavaScript : <code>dialog.showModal()</code></p>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 5 : DONNÉES ET MÉTADONNÉES ===== -->
+    <section class="carte" id="donnees">
+      <h2>5. Les balises pour les données 📊</h2>
+
+      <article class="fiche">
+        <h3><code>&lt;table&gt;</code> — Tableau complet</h3>
+        <pre class="code"><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Nom&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Alice&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Bob&lt;/td&gt;&lt;td&gt;30&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <table class="table-demo">
+              <thead>
+                <tr><th>Nom</th><th>Age</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Alice</td><td>25</td></tr>
+                <tr><td>Bob</td><td>30</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <p class="note">
+          <code>&lt;thead&gt;</code> → en-tête du tableau
+          <br><code>&lt;tbody&gt;</code> → corps du tableau
+          <br><code>&lt;tfoot&gt;</code> → pied du tableau (optionnel)
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;data&gt;</code> — Données lisibles et machines</h3>
+        <pre class="code"><code>&lt;p&gt;Ce produit coûte &lt;data value="29.99"&gt;29,99 €&lt;/data&gt;&lt;/p&gt;</code></pre>
+        <p class="note">
+          Le contenu est lisible par les humains (29,99 €), la valeur est lisible par les machines.
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;time&gt;</code> — Dates et heures</h3>
+        <pre class="code"><code>&lt;p&gt;Publié le &lt;time datetime="2025-01-15T14:30"&gt;15 janvier 2025 à 14h30&lt;/time&gt;&lt;/p&gt;</code></pre>
+        <p class="note">
+          Le format machine est lisible par les moteurs de recherche et les lecteurs d'écran.
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;mark&gt;</code> — Surligner du texte</h3>
+        <pre class="code"><code>&lt;p&gt;C'est très &lt;mark&gt;important&lt;/mark&gt; !&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>C'est très <mark>important</mark> !</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;kbd&gt;</code> — Touches de clavier</h3>
+        <pre class="code"><code>&lt;p&gt;Appuie sur &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt; pour copier.&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>Appuie sur <span class="keyboard-demo">Ctrl</span> + <span class="keyboard-demo">C</span> pour copier.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;samp&gt;</code> — Code et output</h3>
+        <pre class="code"><code>&lt;p&gt;Tape &lt;code&gt;console.log()&lt;/code&gt; pour afficher dans la console.&lt;/p&gt;
+&lt;samp&gt;Hello, World!&lt;/samp&gt; — résultat du programme</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>Tape <code style="background: #22313f; color: #d7f5ff; padding: 0.2rem 0.4rem; border-radius: 3px;">console.log()</code> pour afficher.</p>
+            <div class="output-demo">
+              <strong>Output :</strong> Hello, World!
+            </div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 6 : TEXTE AVANCÉ ===== -->
+    <section class="carte" id="texte">
+      <h2>6. Les balises pour le texte avancé ✏️</h2>
+
+      <article class="fiche">
+        <h3><code>&lt;abbr&gt;</code> — Abréviation avec explication</h3>
+        <pre class="code"><code>&lt;p&gt;L'&lt;abbr title="Hypertext Markup Language"&gt;HTML&lt;/abbr&gt; est un langage.&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>L'<abbr title="Hypertext Markup Language">HTML</abbr> est un langage. (Passe la souris dessus)</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;cite&gt;</code> — Citation d'une œuvre</h3>
+        <pre class="code"><code>&lt;p&gt;Comme dit dans &lt;cite&gt;Le Seigneur des Anneaux&lt;/cite&gt;...&lt;/p&gt;</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;blockquote&gt;</code> — Citation en bloc</h3>
+        <pre class="code"><code>&lt;blockquote&gt;
+  &lt;p&gt;« La vie est belle »&lt;/p&gt;
+  &lt;footer&gt;— Albert Einstein&lt;/footer&gt;
+&lt;/blockquote&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat" style="border-left: 4px solid #0969da; padding-left: 1rem; color: #57606a;">
+            <p><em>« La vie est belle »</em></p>
+            <footer style="font-size: 0.9rem;">— Albert Einstein</footer>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;del&gt;</code> et <code>&lt;ins&gt;</code> — Suppression et ajout</h3>
+        <pre class="code"><code>&lt;p&gt;Le prix était &lt;del&gt;50 €&lt;/del&gt; &lt;ins&gt;30 €&lt;/ins&gt;&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>Le prix était <del>50 €</del> <ins>30 €</ins></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;sub&gt;</code> et <code>&lt;sup&gt;</code> — Indice et exposant</h3>
+        <pre class="code"><code>&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O — Eau&lt;/p&gt;
+&lt;p&gt;x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt; = z&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>H<sub>2</sub>O — Eau</p>
+            <p>x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup></p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;small&gt;</code> — Texte petit ou secondaire</h3>
+        <pre class="code"><code>&lt;p&gt;Conditions d'utilisation &lt;small&gt;(lecture optionnelle)&lt;/small&gt;&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>Conditions d'utilisation <small style="color: #57606a;">(lecture optionnelle)</small></p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 7 : BALISES SPÉCIALISÉES ===== -->
+    <section class="carte" id="specialisees">
+      <h2>7. Les balises spécialisées 🔧</h2>
+
+      <article class="fiche">
+        <h3><code>&lt;map&gt;</code> et <code>&lt;area&gt;</code> — Image interactive</h3>
+        <pre class="code"><code>&lt;img src="plan.jpg" usemap="#regions"&gt;
+&lt;map name="regions"&gt;
+  &lt;area shape="circle" coords="50,50,20" href="zone1.html" alt="Zone 1"&gt;
+  &lt;area shape="rect" coords="100,100,200,200" href="zone2.html" alt="Zone 2"&gt;
+&lt;/map&gt;</code></pre>
+        <p class="note">Permet de créer des zones cliquables sur une image. Utile mais peu utilisée (préfère CSS/SVG).</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;svg&gt;</code> — Dessiner des formes vectorielles</h3>
+        <pre class="code"><code>&lt;svg width="100" height="100"&gt;
+  &lt;circle cx="50" cy="50" r="40" fill="blue"&gt;&lt;/circle&gt;
+  &lt;rect x="10" y="10" width="30" height="30" fill="red"&gt;&lt;/rect&gt;
+&lt;/svg&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat" style="text-align: center;">
+            <svg width="100" height="100" style="margin: 0 auto;">
+              <circle cx="50" cy="50" r="40" fill="blue"></circle>
+              <rect x="10" y="10" width="30" height="30" fill="red"></rect>
+            </svg>
+          </div>
+        </details>
+        <p class="note">SVG est puissant pour les graphiques, icônes, et animations.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;canvas&gt;</code> — Dessiner en 2D/3D</h3>
+        <pre class="code"><code>&lt;canvas id="mon-canvas" width="200" height="200"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  const canvas = document.getElementById('mon-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'blue';
+  ctx.fillRect(10, 10, 100, 100);
+&lt;/script&gt;</code></pre>
+        <p class="note">Canvas demande du JavaScript, mais permet des animations fluides et des graphiques complexes.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;embed&gt;</code> et <code>&lt;iframe&gt;</code> — Embarquer du contenu externe</h3>
+        <pre class="code"><code>&lt;!-- Google Maps, YouTube, Spotify, etc. --&gt;
+&lt;iframe width="400" height="300" src="https://www.youtube.com/embed/xxx"&gt;&lt;/iframe&gt;</code></pre>
+        <p class="note">Permet d'intégrer du contenu d'autres sites (vidéos, cartes, etc.).</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>&lt;template&gt;</code> — Modèle réutilisable</h3>
+        <pre class="code"><code>&lt;template id="mon-template"&gt;
+  &lt;div class="carte"&gt;
+    &lt;h3&gt;Titre&lt;/h3&gt;
+    &lt;p&gt;Contenu&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;!-- Dupliqué avec JavaScript --&gt;</code></pre>
+        <p class="note">Les templates sont utiles en JavaScript pour dupliquer du HTML.</p>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 8 : ACCESSIBILITÉ ===== -->
+    <section class="carte" id="accessibilite">
+      <h2>8. Les balises pour l'accessibilité ♿</h2>
+
+      <p>L'accessibilité, c'est crucial pour que tout le monde puisse utiliser ton site (malvoyants, malentendants, moteurs de recherche, etc.).</p>
+
+      <article class="fiche">
+        <h3><code>&lt;label&gt;</code> — Associer un label à un champ</h3>
+        <pre class="code"><code>&lt;label for="email"&gt;Ton email :&lt;/label&gt;
+&lt;input type="email" id="email"&gt;</code></pre>
+        <p class="note">
+          Le <code>for</code> du label doit correspondre à l'<code>id</code> de l'input.
+          Ainsi, cliquer sur le label met le focus sur l'input.
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>role</code> — Dire le rôle d'un élément</h3>
+        <pre class="code"><code>&lt;div role="banner"&gt;En-tête&lt;/div&gt;
+&lt;div role="main"&gt;Contenu principal&lt;/div&gt;
+&lt;div role="contentinfo"&gt;Pied de page&lt;/div&gt;</code></pre>
+        <p class="note">Les roles aident les lecteurs d'écran. Préfère les balises sémantiques quand c'est possible.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>aria-*</code> — Attributs d'accessibilité</h3>
+        <pre class="code"><code>&lt;button aria-label="Fermer la fenêtre"&gt;✕&lt;/button&gt;
+&lt;div aria-describedby="aide"&gt;Champ&lt;/div&gt;
+&lt;span id="aide"&gt;Remplis avec ton prénom&lt;/span&gt;</code></pre>
+        <p class="note">Les attributs ARIA donnent plus d'infos aux lecteurs d'écran.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>alt</code> — Alternative textuelle pour les images</h3>
+        <pre class="code"><code>&lt;img src="chat.jpg" alt="Un chat roux qui dort sur un canapé"&gt;</code></pre>
+        <p class="note">
+          L'<code>alt</code> est crucial : malvoyants, images qui ne chargent pas, SEO.
+          Toujours le remplir !
+        </p>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 9 : QUIZ ===== -->
+    <section class="carte" id="quiz">
+      <h2>9. À toi de jouer&nbsp;! 🎮</h2>
+      <p>Réponds aux questions sur les balises avancées. Recommence autant de fois que tu veux.</p>
+      <div id="zone-quiz">
+        <!-- Les questions sont injectées par quiz-balises-avancees.js -->
+        <noscript><p>Active JavaScript pour jouer au quiz.</p></noscript>
+      </div>
+      <p id="score-quiz" class="score" hidden></p>
+      <button id="btn-rejouer" class="btn-rejouer" type="button" hidden>🔁 Rejouer</button>
+    </section>
+
+    <!-- ===== SECTION 10 : SUITE ===== -->
+    <section class="carte" id="suite">
+      <h2>Prêt pour la suite&nbsp;? 🚀</h2>
+      <p>Tu as maintenant les balises de base ET avancées. Bravo !</p>
+      <p>Les prochaines étapes : <a href="css.html">CSS</a>, puis <strong>JavaScript</strong> pour l'interactivité.</p>
+      <p><a href="index.html">📖 Retour aux pages pédagogiques</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Fait avec ❤️ et plein de balises avancées — tu es prêt pour du web pro !</p>
+    <p><a href="readme.html" style="color: #7c5cd6; text-decoration: none;">📚 Voir le README (comment ce projet a été créé)</a></p>
+  </footer>
+
+  <script src="quiz-balises-avancees.js"></script>
+</body>
+</html>
