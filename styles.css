@@ -159,6 +159,23 @@ main, header, footer {
   cursor: pointer;
 }
 
+.btn-suite {
+  display: inline-block;
+  margin: 0.5rem 0;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  background: #0f7b6c;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-suite:hover {
+  background: #0d5f56;
+}
+
 /* ===== PIED DE PAGE ===== */
 footer {
   text-align: center;

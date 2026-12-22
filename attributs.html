@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les attributs HTML — Apprends le web</title>
+  <meta name="description" content="Comprendre et utiliser les attributs HTML : id, class, src, href, et bien d'autres.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="hero">
+    <h1>🎛️ Les attributs HTML — Les options des balises</h1>
+    <p class="accroche">
+      Tu sais maintenant qu'une balise est une boîte étiquetée.
+      Mais comment lui dire <em>comment</em> se comporter ?
+      Avec les <strong>attributs</strong>&nbsp;: des options qu'on ajoute à la balise d'ouverture.
+    </p>
+    <p class="astuce">
+      🎯 À la fin, tu comprendras pourquoi certaines balises ont des attributs,
+      et comment les utiliser pour styliser, lier, et identifier tes éléments.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1 : L'IDÉE ===== -->
+    <section class="carte" id="idee">
+      <h2>1. L'idée en 30 secondes 🎚️</h2>
+      <p>
+        Imagine une voiture. La voiture elle-même, c'est la <strong>balise</strong> <code>&lt;car&gt;</code>.
+        Mais une voiture peut avoir des <strong>options</strong>&nbsp;:
+        « quelle couleur ? », « combien de portes ? », « toit ouvrant ? »
+      </p>
+      <p>
+        En HTML, les <strong>attributs</strong> sont ces options. On les ajoute dans la balise d'ouverture,
+        sous la forme <code>nom="valeur"</code>.
+      </p>
+      <p class="analogie">
+        Balise = quoi faire. Attribut = comment le faire.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 2 : SYNTAXE ===== -->
+    <section class="carte" id="syntaxe">
+      <h2>2. Comment écrire un attribut 📝</h2>
+      <p>Les attributs vont toujours dans la balise d'<strong>ouverture</strong>, jamais dans la fermeture.</p>
+
+      <pre class="code"><code>&lt;a href="https://google.com" target="_blank"&gt;
+  Ouvre Google dans un nouvel onglet
+&lt;/a&gt;</code></pre>
+
+      <ul class="legende">
+        <li><code>&lt;a</code> → la balise lien</li>
+        <li><code>href="https://google.com"</code> → premier attribut (où aller)</li>
+        <li><code>target="_blank"</code> → deuxième attribut (comment l'ouvrir)</li>
+        <li><code>&gt;</code> → ferme la balise d'ouverture</li>
+        <li><code>&lt;/a&gt;</code> → la balise de fermeture (pas d'attributs ici)</li>
+      </ul>
+
+      <p class="astuce">📌 Règles simples :</p>
+      <ul>
+        <li>Attributs <strong>après le nom de la balise</strong>, avant le <code>&gt;</code></li>
+        <li>Toujours <strong>nom="valeur"</strong> (guillemets obligatoires)</li>
+        <li>Plusieurs attributs ? Sépare-les par un espace</li>
+        <li>L'ordre n'a pas d'importance</li>
+      </ul>
+    </section>
+
+    <!-- ===== SECTION 3 : LES UNIVERSELS ===== -->
+    <section class="carte" id="universels">
+      <h2>3. Les attributs universels 🌍</h2>
+      <p>
+        Ces attributs marchent sur <strong>presque toutes les balises</strong>.
+        Ce sont les plus importants à connaître.
+      </p>
+
+      <article class="fiche">
+        <h3><code>id</code> — L'identifiant unique</h3>
+        <p>
+          Donne un nom unique à un élément. Utile pour :
+          <ul>
+            <li>Créer des liens internes (aller à une section de la page)</li>
+            <li>Styliser avec CSS un élément spécifique</li>
+            <li>Manipuler l'élément avec JavaScript</li>
+          </ul>
+        </p>
+        <pre class="code"><code>&lt;h2 id="contact"&gt;Nous contacter&lt;/h2&gt;
+&lt;a href="#contact"&gt;Aller à la section Contact&lt;/a&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p><a href="#contact">➜ Clique ici pour aller à la section « Nous contacter »</a></p>
+          </div>
+        </details>
+        <p class="note">⚠️ Chaque `id` doit être unique sur la page. Pas deux `id="contact"` sur la même page.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>class</code> — Le classificateur (réutilisable)</h3>
+        <p>
+          Donne une étiquette à un ou plusieurs éléments.
+          Contrairement à `id`, une même classe peut être utilisée plein de fois.
+          Utile pour :
+          <ul>
+            <li>Styliser plusieurs éléments en même temps avec CSS</li>
+            <li>Créer des groupes logiques</li>
+            <li>Manipuler plusieurs éléments avec JavaScript</li>
+          </ul>
+        </p>
+        <pre class="code"><code>&lt;p class="important"&gt;Ceci est très important.&lt;/p&gt;
+&lt;p class="important"&gt;Et ça aussi.&lt;/p&gt;
+&lt;p&gt;Ça, non.&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p><strong>Ceci est très important.</strong></p>
+            <p><strong>Et ça aussi.</strong></p>
+            <p>Ça, non.</p>
+          </div>
+        </details>
+        <p class="note">💡 On peut aussi donner plusieurs classes à un même élément : `class="important urgent"`.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>title</code> — L'infobulle</h3>
+        <p>Affiche un petit texte quand tu passes la souris dessus.</p>
+        <pre class="code"><code>&lt;img src="chat.jpg" alt="Un chat"
+     title="Clique pour agrandir"&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p>
+              <img src="https://placekitten.com/150/100" alt="Un chat" title="Clique pour agrandir" width="150" height="100">
+              <br><small>(Passe la souris sur l'image)</small>
+            </p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3><code>style</code> — Style en ligne (à éviter)</h3>
+        <p>
+          Applique du CSS directement sur la balise.
+          À utiliser avec modération — le CSS en fichier séparé est plus propre.
+        </p>
+        <pre class="code"><code>&lt;p style="color: red; font-size: 20px;"&gt;
+  Ce texte est rouge et gros.
+&lt;/p&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p style="color: red; font-size: 20px;">Ce texte est rouge et gros.</p>
+          </div>
+        </details>
+        <p class="note">⚠️ Préfère toujours une classe CSS au `style` en ligne.</p>
+      </article>
+
+      <article class="fiche">
+        <h3><code>data-*</code> — Stocke des infos personnalisées</h3>
+        <p>
+          Crée tes propres attributs pour stocker des données.
+          Le navigateur ne les affiche pas, mais JavaScript peut les lire.
+        </p>
+        <pre class="code"><code>&lt;div data-couleur="bleu" data-prix="15"&gt;
+  Un produit
+&lt;/div&gt;</code></pre>
+        <p class="note">💡 Utile pour ajouter des infos que tu vas utiliser avec JavaScript plus tard.</p>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 4 : LES SPÉCIFIQUES ===== -->
+    <section class="carte" id="specifiques">
+      <h2>4. Les attributs spécifiques 🎯</h2>
+      <p>Certaines balises ont leurs propres attributs. Les voici, par balise.</p>
+
+      <article class="fiche">
+        <h3>Pour les liens : <code>&lt;a&gt;</code></h3>
+        <table class="mini-table">
+          <tr>
+            <th>Attribut</th>
+            <th>Exemple</th>
+            <th>Rôle</th>
+          </tr>
+          <tr>
+            <td><code>href</code></td>
+            <td><code>href="page2.html"</code></td>
+            <td>Où le lien doit aller (obligatoire)</td>
+          </tr>
+          <tr>
+            <td><code>target</code></td>
+            <td><code>target="_blank"</code></td>
+            <td>Ouvre dans un nouvel onglet/fenêtre</td>
+          </tr>
+          <tr>
+            <td><code>rel</code></td>
+            <td><code>rel="noopener"</code></td>
+            <td>Relation au lien (sécurité, etc.)</td>
+          </tr>
+        </table>
+        <pre class="code"><code>&lt;a href="https://exemple.com" target="_blank" rel="noopener"&gt;
+  Ouvre dans un nouvel onglet
+&lt;/a&gt;</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3>Pour les images : <code>&lt;img&gt;</code></h3>
+        <table class="mini-table">
+          <tr>
+            <th>Attribut</th>
+            <th>Exemple</th>
+            <th>Rôle</th>
+          </tr>
+          <tr>
+            <td><code>src</code></td>
+            <td><code>src="chat.jpg"</code></td>
+            <td>Chemin vers l'image (obligatoire)</td>
+          </tr>
+          <tr>
+            <td><code>alt</code></td>
+            <td><code>alt="Un chat qui dort"</code></td>
+            <td>Description si l'image ne charge pas, pour les malvoyants</td>
+          </tr>
+          <tr>
+            <td><code>width</code> et <code>height</code></td>
+            <td><code>width="300" height="200"</code></td>
+            <td>Largeur et hauteur en pixels</td>
+          </tr>
+        </table>
+        <pre class="code"><code>&lt;img src="chat.jpg" alt="Un chat" width="300" height="200"&gt;</code></pre>
+        <p class="note">⚠️ L'attribut `alt` est obligatoire pour l'accessibilité.</p>
+      </article>
+
+      <article class="fiche">
+        <h3>Pour les formulaires : <code>&lt;input&gt;</code></h3>
+        <table class="mini-table">
+          <tr>
+            <th>Attribut</th>
+            <th>Exemple</th>
+            <th>Rôle</th>
+          </tr>
+          <tr>
+            <td><code>type</code></td>
+            <td><code>type="text"</code>, <code>type="email"</code></td>
+            <td>Type de champ (texte, email, nombre, etc.)</td>
+          </tr>
+          <tr>
+            <td><code>placeholder</code></td>
+            <td><code>placeholder="Ton nom"</code></td>
+            <td>Texte gris qui disparaît quand tu tapes</td>
+          </tr>
+          <tr>
+            <td><code>required</code></td>
+            <td><code>required</code></td>
+            <td>Le champ est obligatoire</td>
+          </tr>
+        </table>
+        <pre class="code"><code>&lt;input type="email" placeholder="ton@email.com" required&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <input type="email" placeholder="ton@email.com" required>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Pour les balises sémantiques</h3>
+        <p>Certaines balises comme `&lt;a&gt;` ont besoin d'attributs pour fonctionner.</p>
+        <table class="mini-table">
+          <tr>
+            <th>Balise</th>
+            <th>Attribut obligatoire</th>
+            <th>Exemple</th>
+          </tr>
+          <tr>
+            <td><code>&lt;a&gt;</code></td>
+            <td><code>href</code></td>
+            <td><code>&lt;a href="…"&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>&lt;img&gt;</code></td>
+            <td><code>src</code> et <code>alt</code></td>
+            <td><code>&lt;img src="…" alt="…"&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>&lt;label&gt;</code></td>
+            <td><code>for</code></td>
+            <td><code>&lt;label for="id-champ"&gt;</code></td>
+          </tr>
+        </table>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 5 : CAS D'USAGE ===== -->
+    <section class="carte" id="cas">
+      <h2>5. Cas d'usage concrets 🛠️</h2>
+
+      <article class="fiche">
+        <h3>Lier différentes pages ensemble</h3>
+        <pre class="code"><code>&lt;!-- Sur la page d'accueil --&gt;
+&lt;a href="about.html"&gt;À propos de nous&lt;/a&gt;
+&lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+
+&lt;!-- Aller à une section de la même page --&gt;
+&lt;a href="#contact"&gt;Aller au formulaire&lt;/a&gt;</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3>Styliser un groupe d'éléments</h3>
+        <pre class="code"><code>&lt;!-- HTML --&gt;
+&lt;p class="alerte"&gt;Attention : votre session expire.&lt;/p&gt;
+&lt;button class="alerte"&gt;Annuler l'opération&lt;/button&gt;
+
+&lt;!-- CSS (dans styles.css) --&gt;
+.alerte {
+  color: red;
+  font-weight: bold;
+  border: 2px solid red;
+}</code></pre>
+        <p>Avec une seule classe, on stylise deux éléments différents.</p>
+      </article>
+
+      <article class="fiche">
+        <h3>Formulaire avec label</h3>
+        <pre class="code"><code>&lt;label for="email"&gt;Ton email :&lt;/label&gt;
+&lt;input type="email" id="email" placeholder="mail@exemple.com"&gt;</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <label for="email">Ton email :</label><br><br>
+            <input type="email" id="email" placeholder="mail@exemple.com">
+          </div>
+        </details>
+        <p class="note">
+          L'attribut `for` du `&lt;label&gt;` pointe vers l'`id` de l'input.
+          Clique sur le label : ça met le focus sur le champ. Pratique sur mobile&nbsp;!
+        </p>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 6 : QUIZ ===== -->
+    <section class="carte" id="quiz">
+      <h2>6. À toi de jouer&nbsp;! 🎮</h2>
+      <p>Réponds aux questions sur les attributs. Recommence autant de fois que tu veux.</p>
+      <div id="zone-quiz">
+        <!-- Les questions sont injectées par quiz-attributs.js -->
+        <noscript><p>Active JavaScript pour jouer au quiz.</p></noscript>
+      </div>
+      <p id="score-quiz" class="score" hidden></p>
+      <button id="btn-rejouer" class="btn-rejouer" type="button" hidden>🔁 Rejouer</button>
+    </section>
+
+    <!-- ===== SECTION 7 : LIEN VERS LA PAGE SUIVANTE ===== -->
+    <section class="carte" id="suite">
+      <h2>7. C'est tout pour les attributs 📚</h2>
+      <p>
+        Tu sais maintenant comment ajouter des options à tes balises.
+        Les attributs sont partout en HTML — tu en découvriras d'autres au fur et à mesure.
+      </p>
+      <p class="astuce">
+        🎯 Prochaine étape : le <strong>CSS</strong>&nbsp;! On va apprendre à colorier et mettre en page ta page web.
+      </p>
+      <p><a href="index.html">← Retour à la page sur les balises</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Fait avec ❤️ et plein d'attributs HTML — prochaine étape : le CSS&nbsp;!</p>
+  </footer>
+
+  <script src="quiz-attributs.js"></script>
+</body>
+</html>
