@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le CSS — Apprends le web</title>
+  <meta name="description" content="Comprendre et utiliser le CSS : couleurs, polices, mise en page, et bien plus.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .color-box {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      margin: 0.25rem;
+      border: 2px solid #ccc;
+      vertical-align: middle;
+    }
+
+    .font-demo {
+      padding: 1rem;
+      margin: 0.5rem 0;
+      border: 1px solid #e1e4e8;
+      border-radius: 8px;
+    }
+
+    .font-serif {
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+    }
+
+    .font-sans {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.1rem;
+    }
+
+    .font-mono {
+      font-family: "Courier New", monospace;
+      font-size: 1.1rem;
+    }
+
+    .layout-demo {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .layout-box {
+      flex: 1;
+      min-width: 150px;
+      background: #f0f6fc;
+      border: 2px dashed #0969da;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .before-after > div {
+      border: 2px solid #d0d7de;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .before-after h4 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .avant {
+      background: #fff5f5;
+      border-color: #f85149;
+    }
+
+    .apres {
+      background: #f1fbf9;
+      border-color: #0f7b6c;
+    }
+
+    .avant h4 {
+      color: #f85149;
+    }
+
+    .apres h4 {
+      color: #0f7b6c;
+    }
+
+    .selector-example {
+      background: #f3f0ff;
+      border-left: 4px solid #7c5cd6;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .selector-example code {
+      background: #22313f;
+      color: #d7f5ff;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .cascade-visual {
+      background: #f8f9fa;
+      border: 2px solid #d0d7de;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .cascade-box {
+      background: white;
+      border: 1px solid #e1e4e8;
+      padding: 0.75rem;
+      margin: 0.5rem 0;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .before-after {
+        grid-template-columns: 1fr;
+      }
+
+      .layout-demo {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="hero">
+    <h1>🎨 Le CSS — Mets en couleur et en page ton HTML</h1>
+    <p class="accroche">
+      Tu sais maintenant créer du contenu avec le HTML.
+      Mais un site sans CSS, c'est ennuyeux : pas de couleurs, pas de mise en page, tout s'empile.
+      Le CSS, c'est la magie qui rend ça <strong>beau</strong> et <strong>organisé</strong>.
+    </p>
+    <p class="astuce">
+      🎯 À la fin, tu comprendras comment styliser avec des couleurs, des polices,
+      et comment positionner tes éléments.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ===== SECTION 1 : L'IDÉE ===== -->
+    <section class="carte" id="idee">
+      <h2>1. L'idée en 30 secondes 🎨</h2>
+      <p>
+        Le HTML = le squelette (structure).
+        Le CSS = la peau (apparence).
+      </p>
+      <p>
+        Imagine deux maisons identiques :
+      </p>
+      <ul>
+        <li>L'une est toute grise, triste, mal rangée.</li>
+        <li>L'autre a des couleurs vives, des fleurs, tout est organisé.</li>
+      </ul>
+      <p>
+        Le CSS, c'est ce qui transforme la maison grise en maison jolie.
+        Le contenu (HTML) ne change pas, mais l'apparence change complètement.
+      </p>
+      <p class="analogie">
+        HTML = le quoi. CSS = le comment ça a l'air.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 2 : SYNTAXE DE BASE ===== -->
+    <section class="carte" id="syntaxe">
+      <h2>2. Comment écrire du CSS 📝</h2>
+      <p>Le CSS fonctionne en trois étapes : <strong>sélecteur</strong> → <strong>propriété</strong> → <strong>valeur</strong>.</p>
+
+      <pre class="code"><code>p {
+  color: red;
+  font-size: 20px;
+  margin: 1rem;
+}</code></pre>
+
+      <ul class="legende">
+        <li><code>p</code> → le <strong>sélecteur</strong> (« stylise tous les <code>&lt;p&gt;</code> »)</li>
+        <li><code>{ }</code> → les accolades qui contiennent les règles</li>
+        <li><code>color: red;</code> → une <strong>propriété</strong> (ce qu'on change) et une <strong>valeur</strong> (comment on la change)</li>
+        <li><code>;</code> → le point-virgule obligatoire à la fin de chaque ligne</li>
+      </ul>
+
+      <p class="astuce">📌 Structure générale :</p>
+      <pre class="code"><code>sélecteur {
+  propriété: valeur;
+  propriété: valeur;
+}</code></pre>
+
+      <p><strong>Où mettre le CSS ?</strong> Trois options (préfère la première) :</p>
+      <ul>
+        <li><strong>Fichier séparé</strong> (recommandé) : <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></li>
+        <li>Balise <code>&lt;style&gt;</code> dans le <code>&lt;head&gt;</code> de la page</li>
+        <li>Attribut <code>style=""</code> directement sur la balise (à éviter)</li>
+      </ul>
+    </section>
+
+    <!-- ===== SECTION 3 : LES SÉLECTEURS ===== -->
+    <section class="carte" id="selecteurs">
+      <h2>3. Les sélecteurs — Comment cibler les éléments 🎯</h2>
+      <p>Pour styliser, faut d'abord <strong>sélectionner</strong> les éléments. Voici les sélecteurs courants :</p>
+
+      <article class="fiche">
+        <h3>Sélecteur de balise (tous les éléments du même type)</h3>
+        <pre class="code"><code>p {
+  color: blue;
+}</code></pre>
+        <p class="note">Stylise <strong>tous</strong> les <code>&lt;p&gt;</code> de la page.</p>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p style="color: blue;">Tous les paragraphes deviennent bleus.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Sélecteur de classe (avec <code>.classe</code>)</h3>
+        <pre class="code"><code>/* CSS */
+.important {
+  color: red;
+  font-weight: bold;
+}
+
+/* HTML */
+&lt;p class="important"&gt;Ceci est important&lt;/p&gt;
+&lt;span class="important"&gt;Ça aussi&lt;/span&gt;</code></pre>
+        <p class="note">Stylise tous les éléments qui ont <code>class="important"</code>, peu importe la balise.</p>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <p style="color: red; font-weight: bold;">Ceci est important</p>
+            <span style="color: red; font-weight: bold;">Ça aussi</span>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Sélecteur d'ID (avec <code>#id</code>)</h3>
+        <pre class="code"><code>/* CSS */
+#titre-principal {
+  color: purple;
+  text-align: center;
+}
+
+/* HTML */
+&lt;h1 id="titre-principal"&gt;Bienvenue&lt;/h1&gt;</code></pre>
+        <p class="note">Stylise l'élément avec <code>id="titre-principal"</code>. Un seul par page.</p>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <h1 id="titre-principal" style="color: purple; text-align: center;">Bienvenue</h1>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Sélecteur combiné (balise + classe)</h3>
+        <pre class="code"><code>/* CSS */
+p.alerte {
+  background: yellow;
+  border: 2px solid red;
+}
+
+/* HTML */
+&lt;p class="alerte"&gt;Attention !&lt;/p&gt;
+&lt;p&gt;Texte normal&lt;/p&gt;</code></pre>
+        <p class="note">Stylise seulement les <code>&lt;p&gt;</code> qui ont la classe <code>alerte</code>.</p>
+      </article>
+
+      <article class="fiche">
+        <h3>Sélecteur universel (<code>*</code>)</h3>
+        <pre class="code"><code">* {
+  margin: 0;
+  padding: 0;
+}</code></pre>
+        <p class="note">Stylise <strong>tous</strong> les éléments de la page. Utile pour « réinitialiser ».</p>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 4 : COULEURS ET TEXTE ===== -->
+    <section class="carte" id="couleurs">
+      <h2>4. Couleurs et texte 🎨</h2>
+
+      <article class="fiche">
+        <h3>Les propriétés de couleur</h3>
+        <table class="mini-table">
+          <tr>
+            <th>Propriété</th>
+            <th>Exemple</th>
+            <th>Effet</th>
+          </tr>
+          <tr>
+            <td><code>color</code></td>
+            <td><code>color: red;</code></td>
+            <td>Couleur du texte</td>
+          </tr>
+          <tr>
+            <td><code>background</code></td>
+            <td><code>background: yellow;</code></td>
+            <td>Couleur de fond</td>
+          </tr>
+          <tr>
+            <td><code>border</code></td>
+            <td><code>border: 2px solid blue;</code></td>
+            <td>Bordure autour</td>
+          </tr>
+        </table>
+
+        <div class="before-after">
+          <div class="avant">
+            <h4>❌ Avant</h4>
+            <p>Texte normal.</p>
+          </div>
+          <div class="apres">
+            <h4>✅ Après</h4>
+            <p style="color: white; background: #0f7b6c; padding: 1rem; border-radius: 8px;">Texte blanc sur fond teal.</p>
+          </div>
+        </div>
+
+        <pre class="code"><code>p {
+  color: white;           /* texte blanc */
+  background: #0f7b6c;    /* fond teal */
+  padding: 1rem;          /* espace intérieur */
+  border-radius: 8px;     /* coins arrondis */
+}</code></pre>
+      </article>
+
+      <article class="fiche">
+        <h3>Comment écrire une couleur ?</h3>
+        <p>Il y a plusieurs formats :</p>
+        <ul>
+          <li><strong>Nom</strong> : <code>red</code>, <code>blue</code>, <code>green</code></li>
+          <li><strong>Hexadécimal</strong> : <code>#FF0000</code> (3 paires : Rouge/Vert/Bleu)</li>
+          <li><strong>RGB</strong> : <code>rgb(255, 0, 0)</code> (valeurs 0-255)</li>
+        </ul>
+
+        <p>Exemples :</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <span class="color-box" style="background: red;" title="red"></span>
+          <span class="color-box" style="background: #FF6B6B;" title="#FF6B6B"></span>
+          <span class="color-box" style="background: rgb(255, 107, 107);" title="rgb(255, 107, 107)"></span>
+          <span class="color-box" style="background: #0969DA;" title="#0969DA"></span>
+          <span class="color-box" style="background: #7C5CD6;" title="#7C5CD6"></span>
+          <span class="color-box" style="background: #0F7B6C;" title="#0F7B6C"></span>
+        </div>
+      </article>
+
+      <article class="fiche">
+        <h3>Les propriétés de texte</h3>
+        <table class="mini-table">
+          <tr>
+            <th>Propriété</th>
+            <th>Exemple</th>
+            <th>Effet</th>
+          </tr>
+          <tr>
+            <td><code>font-size</code></td>
+            <td><code>font-size: 20px;</code></td>
+            <td>Taille du texte</td>
+          </tr>
+          <tr>
+            <td><code>font-weight</code></td>
+            <td><code>font-weight: bold;</code></td>
+            <td>Épaisseur (normal, bold, 700…)</td>
+          </tr>
+          <tr>
+            <td><code>text-align</code></td>
+            <td><code>text-align: center;</code></td>
+            <td>Alignement (left, center, right)</td>
+          </tr>
+          <tr>
+            <td><code>font-family</code></td>
+            <td><code>font-family: Georgia;</code></td>
+            <td>Police de caractère</td>
+          </tr>
+        </table>
+
+        <div class="font-demo font-serif">
+          <strong>Georgia (serif)</strong> : avec des petits traits au bout des lettres.
+        </div>
+
+        <div class="font-demo font-sans">
+          <strong>Arial (sans-serif)</strong> : sans traits, moderne et épuré.
+        </div>
+
+        <div class="font-demo font-mono">
+          <strong>Courier (monospace)</strong> : chaque lettre a la même largeur, pour le code.
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 5 : LA BOÎTE (BOX MODEL) ===== -->
+    <section class="carte" id="boxmodel">
+      <h2>5. La boîte — Comprendre le Box Model 📦</h2>
+      <p>
+        Chaque élément HTML est une boîte. Cette boîte a quatre « couches » de l'intérieur vers l'extérieur :
+      </p>
+
+      <div class="schema">
+        <svg viewBox="0 0 300 300" style="width: 100%; max-width: 300px;">
+          <!-- Margin -->
+          <rect x="10" y="10" width="280" height="280" fill="none" stroke="#f85149" stroke-width="20" stroke-dasharray="5,5"/>
+          <text x="150" y="35" text-anchor="middle" fill="#f85149" font-weight="bold">margin</text>
+
+          <!-- Border -->
+          <rect x="40" y="40" width="220" height="220" fill="none" stroke="#0969da" stroke-width="15"/>
+          <text x="150" y="65" text-anchor="middle" fill="#0969da" font-weight="bold">border</text>
+
+          <!-- Padding -->
+          <rect x="70" y="70" width="160" height="160" fill="none" stroke="#f2b705" stroke-width="12" stroke-dasharray="3,3"/>
+          <text x="150" y="95" text-anchor="middle" fill="#f2b705" font-weight="bold">padding</text>
+
+          <!-- Content -->
+          <rect x="90" y="90" width="120" height="120" fill="#f1fbf9" stroke="#0f7b6c" stroke-width="2"/>
+          <text x="150" y="155" text-anchor="middle" fill="#0f7b6c" font-weight="bold" font-size="14">content</text>
+        </svg>
+      </div>
+
+      <table class="mini-table">
+        <tr>
+          <th>Propriété</th>
+          <th>Rôle</th>
+          <th>Exemple</th>
+        </tr>
+        <tr>
+          <td><code>content</code></td>
+          <td>Le contenu (texte, images…)</td>
+          <td>« Bonjour »</td>
+        </tr>
+        <tr>
+          <td><code>padding</code></td>
+          <td>Espace <strong>intérieur</strong> (entre le contenu et la bordure)</td>
+          <td><code>padding: 1rem;</code></td>
+        </tr>
+        <tr>
+          <td><code>border</code></td>
+          <td>La bordure autour</td>
+          <td><code>border: 2px solid blue;</code></td>
+        </tr>
+        <tr>
+          <td><code>margin</code></td>
+          <td>Espace <strong>extérieur</strong> (entre la boîte et les autres éléments)</td>
+          <td><code>margin: 1rem;</code></td>
+        </tr>
+      </table>
+
+      <div class="before-after">
+        <div class="avant">
+          <h4>Sans padding/margin</h4>
+          <p style="border: 2px solid red;">Du texte collé à la bordure.</p>
+        </div>
+        <div class="apres">
+          <h4>Avec padding/margin</h4>
+          <p style="border: 2px solid #0f7b6c; padding: 1rem; margin: 1rem;">Du texte avec de l'espace.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 6 : MISE EN PAGE (FLEXBOX) ===== -->
+    <section class="carte" id="flexbox">
+      <h2>6. Mettre en page avec Flexbox 📐</h2>
+      <p>
+        Flexbox (« boîte flexible ») est un système pour organiser les éléments horizontalement ou verticalement.
+        C'est très facile et très puissant.
+      </p>
+
+      <article class="fiche">
+        <h3>Exemple simple : trois colonnes</h3>
+        <pre class="code"><code">/* CSS */
+.conteneur {
+  display: flex;
+  gap: 1rem;
+}
+
+.colonne {
+  flex: 1;
+  background: #f0f6fc;
+  padding: 1rem;
+}
+
+/* HTML */
+&lt;div class="conteneur"&gt;
+  &lt;div class="colonne"&gt;Colonne 1&lt;/div&gt;
+  &lt;div class="colonne"&gt;Colonne 2&lt;/div&gt;
+  &lt;div class="colonne"&gt;Colonne 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <div class="layout-demo">
+              <div class="layout-box">Colonne 1</div>
+              <div class="layout-box">Colonne 2</div>
+              <div class="layout-box">Colonne 3</div>
+            </div>
+          </div>
+        </details>
+
+        <p class="note">
+          <code>display: flex</code> → les enfants s'alignent horizontalement
+          <br><code>gap: 1rem</code> → espace entre les éléments
+          <br><code>flex: 1</code> → chaque colonne prend 1/3 de la place
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3>Propriétés Flexbox essentielles</h3>
+        <table class="mini-table">
+          <tr>
+            <th>Propriété</th>
+            <th>Valeurs courantes</th>
+            <th>Effet</th>
+          </tr>
+          <tr>
+            <td><code>display</code></td>
+            <td><code>flex</code></td>
+            <td>Active Flexbox sur un conteneur</td>
+          </tr>
+          <tr>
+            <td><code>gap</code></td>
+            <td><code>1rem</code>, <code>20px</code></td>
+            <td>Espace entre les éléments</td>
+          </tr>
+          <tr>
+            <td><code>flex: 1</code></td>
+            <td>Nombre</td>
+            <td>Chaque enfant grandit également</td>
+          </tr>
+          <tr>
+            <td><code>flex-direction</code></td>
+            <td><code>row</code>, <code>column</code></td>
+            <td>Direction : horizontal ou vertical</td>
+          </tr>
+          <tr>
+            <td><code>justify-content</code></td>
+            <td><code>center</code>, <code>space-between</code></td>
+            <td>Alignement horizontal</td>
+          </tr>
+          <tr>
+            <td><code>align-items</code></td>
+            <td><code>center</code>, <code>flex-start</code></td>
+            <td>Alignement vertical</td>
+          </tr>
+        </table>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 7 : CASCADES ET PRIORITÉ ===== -->
+    <section class="carte" id="cascade">
+      <h2>7. La cascades et la priorité ⬇️</h2>
+      <p>
+        Le CSS s'appelle « Cascading » (en cascade) parce que les styles s'empilent.
+        Si deux règles ciblent le même élément, laquelle gagne ?
+      </p>
+
+      <p class="highlight-box">
+        <strong>Règle d'or :</strong> Plus le sélecteur est <strong>spécifique</strong>, plus il gagne.
+      </p>
+
+      <div class="cascade-visual">
+        <div class="cascade-box">
+          <strong>1️⃣ Balise seule</strong><br>
+          <code>p { color: blue; }</code> ← pas très spécifique
+        </div>
+        <div class="cascade-box">
+          <strong>2️⃣ Classe</strong><br>
+          <code>.important { color: red; }</code> ← plus spécifique
+        </div>
+        <div class="cascade-box">
+          <strong>3️⃣ ID</strong><br>
+          <code>#titre { color: green; }</code> ← très spécifique
+        </div>
+        <div class="cascade-box">
+          <strong>4️⃣ Style en ligne</strong><br>
+          <code style="color: orange;">&lt;p style="color: orange;"&gt;</code> ← le plus spécifique
+        </div>
+      </div>
+
+      <p>
+        <strong>Exemple :</strong>
+      </p>
+      <pre class="code"><code">p { color: blue; }           /* tous les <p> sont bleus */
+.important { color: red; }   /* sauf ceux avec class="important" qui sont rouges */
+#titre { color: green; }     /* sauf celui avec id="titre" qui est vert */</code></pre>
+
+      <p class="note">
+        Le dernier style gagne si les sélecteurs ont la même spécificité.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 8 : EXEMPLES PRATIQUES ===== -->
+    <section class="carte" id="pratiques">
+      <h2>8. Cas d'usage concrets 🛠️</h2>
+
+      <article class="fiche">
+        <h3>Bouton stylisé</h3>
+        <pre class="code"><code">button {
+  background: #7c5cd6;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6b4aa8;
+}</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat">
+            <button style="background: #7c5cd6; color: white; border: none; padding: 0.6rem 1.4rem; border-radius: 999px; font-size: 1rem; cursor: pointer;">Clique-moi</button>
+          </div>
+        </details>
+        <p class="note">
+          <code>:hover</code> s'applique au survol. Essaie de passer la souris sur le bouton !
+        </p>
+      </article>
+
+      <article class="fiche">
+        <h3>Carte avec ombre</h3>
+        <pre class="code"><code">.carte {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat" style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);">
+            <p>Une carte avec une ombre douce dessous.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="fiche">
+        <h3>Texte centré et espacé</h3>
+        <pre class="code"><code>.section {
+  text-align: center;
+  padding: 2rem;
+  margin: 1rem 0;
+  background: #f1fbf9;
+  border-radius: 8px;
+}</code></pre>
+        <details open>
+          <summary>👀 Résultat</summary>
+          <div class="resultat" style="text-align: center; padding: 2rem; margin: 1rem 0; background: #f1fbf9; border-radius: 8px;">
+            <h3>Titre centré</h3>
+            <p>Texte centré avec beaucoup d'espace.</p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ===== SECTION 9 : QUIZ ===== -->
+    <section class="carte" id="quiz">
+      <h2>9. À toi de jouer&nbsp;! 🎮</h2>
+      <p>Réponds aux questions sur le CSS. Recommence autant de fois que tu veux.</p>
+      <div id="zone-quiz">
+        <!-- Les questions sont injectées par quiz-css.js -->
+        <noscript><p>Active JavaScript pour jouer au quiz.</p></noscript>
+      </div>
+      <p id="score-quiz" class="score" hidden></p>
+      <button id="btn-rejouer" class="btn-rejouer" type="button" hidden>🔁 Rejouer</button>
+    </section>
+
+    <!-- ===== SECTION 10 : SUITE ===== -->
+    <section class="carte" id="suite">
+      <h2>Prêt pour la suite&nbsp;? 🚀</h2>
+      <p>Tu as maintenant les bases du HTML et du CSS. Bravo&nbsp;!</p>
+      <p>Les prochaines étapes : JavaScript (interactivité), formulaires, et bien plus.</p>
+      <p><a href="index.html">📖 Retour aux pages pédagogiques</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Fait avec ❤️ et plein de couleurs CSS — tu es maintenant un développeur front-end&nbsp;!</p>
+    <p><a href="readme.html" style="color: #7c5cd6; text-decoration: none;">📚 Voir le README (comment ce projet a été créé)</a></p>
+  </footer>
+
+  <script src="quiz-css.js"></script>
+</body>
+</html>
